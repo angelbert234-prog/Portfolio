@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <h2 class="logo">MyPortfolio</h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="resume.html" id="resumeLink">Resume</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <img src="profile.jpg.jpg" alt="Profile Picture" class="profile-img">
+            <h1>Hello, I'm <span>Angel Bert M. Angeles</span></h1>
+
+            <p>Web Developer | Student | Designer</p>
+
+            <a href="#projects" class="btn">View My Work</a>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            Hi! I'm <strong>Angel  Bert M. Angeles</strong>, a passionate web developer
+            who enjoys creating modern, responsive, and user-friendly
+            websites. I love learning new technologies and building
+            creative projects that solve real-world problems.
+        </p>
+
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills">
+
+        <h2>My Skills</h2>
+
+        <div class="skill-box">
+            <div class="skill-card">
+                <img src="images/skill-html.svg" alt="HTML" class="skill-icon">
+                <div class="skill-name">HTML</div>
+                <div class="skill-desc">Builds semantic, accessible structure for every web page.</div>
+            </div>
+
+            <div class="skill-card">
+                <img src="images/skill-css.svg" alt="CSS" class="skill-icon">
+                <div class="skill-name">CSS</div>
+                <div class="skill-desc">Styles layouts, colors, and responsive designs with modern CSS.</div>
+            </div>
+
+            <div class="skill-card">
+                <img src="images/skill-js.svg" alt="JavaScript" class="skill-icon">
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-desc">Adds interactivity, data handling, and dynamic behavior to sites.</div>
+            </div>
+
+            <div class="skill-card">
+                <img src="images/skill-git.svg" alt="Git" class="skill-icon">
+                <div class="skill-name">Git</div>
+                <div class="skill-desc">Uses version control for project tracking, branches, and collaboration.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon" style="background:#6b7280;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff">UI</div>
+                <div class="skill-name">UI Design</div>
+                <div class="skill-desc">Designs clean, intuitive interfaces focused on user experience.</div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon" style="background:#10b981;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff">R</div>
+                <div class="skill-name">Responsive</div>
+                <div class="skill-desc">Creates layouts that adapt smoothly across desktop and mobile.</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+    <section class="projects" id="projects">
+
+        <h2>Projects</h2>
+
+        <div class="project-container">
+
+            <div class="card">
+                <img src="images/project1.svg" alt="Portfolio thumbnail" class="project-thumb">
+                <h3>Portfolio Website</h3>
+                <p>A responsive portfolio built using HTML and CSS.</p>
+                <ul class="project-features">
+                    <li>Mobile-first layout</li>
+                    <li>Animated hover interactions</li>
+                    <li>Clean typography and color palette</li>
+                </ul>
+                <div class="project-tags">HTML • CSS • Responsive Design</div>
+            </div>
+
+            <div class="card">
+                <img src="images/project2.svg" alt="Landing page thumbnail" class="project-thumb">
+                <h3>Landing Page</h3>
+                <p>A clean landing page with responsive design.</p>
+                <ul class="project-features">
+                    <li>Clear call-to-action section</li>
+                    <li>Sectioned content with icons</li>
+                    <li>Fast-loading visual layout</li>
+                </ul>
+                <div class="project-tags">HTML • CSS • UX</div>
+            </div>
+
+            <div class="card">
+                <img src="images/project3.svg" alt="Calculator thumbnail" class="project-thumb">
+                <h3>Calculator</h3>
+                <p>A calculator application built with HTML, CSS, and JavaScript.</p>
+                <ul class="project-features">
+                    <li>Interactive number input</li>
+                    <li>Basic math operations</li>
+                    <li>Responsive button layout</li>
+                </ul>
+                <div class="project-tags">JavaScript • UI • Logic</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>Email: Angelbert234@email.com</p>
+        <p>Phone: 09701865482</p>
+        <p>GitHub: <a href="https://github.com/angelbert234-prog" target="_blank" rel="noopener">github.com/angelbert234-prog</a></p>
+        <p>Connect with me on GitHub for projects, updates, and collaboration.</p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 Your Name | All Rights Reserved</p>
+
+</footer>
+
+    <!-- Script: generate/download resume PDF on click -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script>
+        document.getElementById('resumeLink').addEventListener('click', function(e){
+            e.preventDefault();
+            fetch('resume.html').then(r=>r.text()).then(html=>{
+                const doc = new DOMParser().parseFromString(html,'text/html');
+                const resumeEl = doc.querySelector('.resume') || doc.body;
+                const clone = resumeEl.cloneNode(true);
+                const wrapper = document.createElement('div');
+                wrapper.style.padding = '10px';
+                wrapper.appendChild(clone);
+
+                const opt = {
+                    margin:10,
+                    filename:'resume.pdf',
+                    image:{ type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                // generate blob and trigger download
+                html2pdf().from(wrapper).set(opt).outputPdf('blob').then(function (pdfBlob) {
+                    const url = URL.createObjectURL(pdfBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'resume.pdf';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(()=>URL.revokeObjectURL(url), 1000);
+                }).catch(function(err){
+                    console.error(err);
+                    window.location.href = 'resume.html';
+                });
+            }).catch(err=>{
+                console.error(err);
+                window.location.href = 'resume.html';
+            });
+        });
+    </script>
+
+    <!-- Back to top button -->
+    <button id="backToTop" title="Back to top">↑</button>
+
+    <script>
+        // Back-to-top show/hide and smooth scroll
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', ()=>{
+            if(window.scrollY > 300) backBtn.classList.add('visible'); else backBtn.classList.remove('visible');
+        });
+        backBtn.addEventListener('click', ()=>{ window.scrollTo({top:0, behavior:'smooth'}); });
+    </script>
+</body>
+</html>
